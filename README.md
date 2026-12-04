@@ -167,3 +167,6 @@ to 'run' or 'benchmark' for each configured zero-shot comparator. The requests
 carry only the supplied synthetic feature summaries. Run hosted model arms
 only when you have access to the endpoint and have configured its credential.
 
+## License
+
+SynthCRM is released under the MIT License. See 'LICENSE' for details.

@@ -10,3 +10,4 @@ outputs/
 *.bbl
 *.blg
 *.synctex.gz
+paper/
