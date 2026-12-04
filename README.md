@@ -167,11 +167,3 @@ to 'run' or 'benchmark' for each configured zero-shot comparator. The requests
 carry only the supplied synthetic feature summaries. Run hosted model arms
 only when you have access to the endpoint and have configured its credential.
 
-## Manuscript
-
-'paper/main.tex' is an IEEEtran starter. From 'paper/', compile it with your
-LaTeX installation after generating 'outputs/paper' to include the computed
-table. Replace the author placeholder and add interpretation from your
-measured results before preparing a submission. Quick-run figures verify the
-implementation and are not paper-ready evidence. The project license uses a
-generic contributor line for review before a public release.
