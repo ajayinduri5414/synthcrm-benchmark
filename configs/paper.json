@@ -1,0 +1,1 @@
+{"seed": 1483, "organizations": 24, "days": 35, "humans": 30, "agents": 18, "accounts": 65, "events_per_actor_day": 8, "incident_repeats": 2, "note_limit": 150, "benchmark_seeds": [1483, 2819, 4093, 6173, 8311], "review_budgets": [1, 3, 5, 10, 20], "bootstrap_samples": 1000}

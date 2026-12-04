@@ -1,0 +1,76 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\title{SynthCRM: A Benchmark for Detecting Insider Misuse by Humans and AI Agents in Shared CRM Workflows}
+\author{\IEEEauthorblockN{Author information}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Customer relationship management (CRM) systems give employees and AI agents
+access to shared records and workflows. We present SynthCRM, a stateful
+generator and evaluation framework for studying misuse through these accounts.
+The simulator produces linked CRM entities, audit observations, and separate
+event and impact labels. The evaluation ranks account-days under a fixed review
+budget and uses matched workflows to compare human-only, agent-only, and mixed
+detector training.
+\end{abstract}
+
+\begin{IEEEkeywords}
+insider risk, AI agents, CRM, synthetic data, audit logs
+\end{IEEEkeywords}
+
+\section{Introduction}
+Synthetic enterprise telemetry supports reproducible detector comparisons when
+access to labeled operational datasets is limited. SynthCRM studies human and
+AI-agent accounts in shared CRM workflows. The primary evaluation asks how model
+training composition affects the ranking of agent incidents when underlying
+workflows are comparable.
+
+\section{Related Work}
+OrgForge-IT uses deterministic state with LLM-rendered surface prose
+\cite{orgforge}. Chimera models insider behavior through simulated employees
+\cite{chimera}. MOLE studies monitoring for AI-operated accounts under a
+limited daily budget \cite{mole}. CRM-Agent-Bench evaluates stateful
+agent tasks and policy compliance in CRM \cite{crmbench}.
+
+\section{Methods}
+The simulator records role-associated activity, successful state changes, and
+observable denied actions. Separate scenario schedules and state receipts
+support checks of emitted labels. The benchmark holds out entire organizations.
+Reference detectors include a rule-based monitor, statistical models, a
+sequence predictor, and AccessGraph, a graph-based reconstruction baseline.
+Account-day scores share one analyst queue per organization. Subgroup scores
+are computed after queue selection. The matched-workflow study compares equal
+clean training sample sizes by role across human-only, agent-only, and mixed
+training.
+
+\section{Evaluation}
+The primary outcome is incident recall at a fixed number of daily account
+reviews. We also report account-day average precision and separate coverage of
+synthetic monetary and record-level impact. Applied refund amounts contribute
+to the monetary metric. Opportunity-value changes are recorded as nominal
+business changes. Organization clusters and generator seeds are resampled when
+estimating uncertainty.
+
+\IfFileExists{../outputs/paper/results/paper_tables.tex}{
+\begin{table*}[t]
+\centering
+\caption{Computed synthetic results at ten account reviews per organization per day.}
+\small
+\input{../outputs/paper/results/paper_tables.tex}
+\end{table*}
+}{}
+
+\section{Limitations}
+Scenario outcomes are fixtures in a fictional CRM. The observability settings
+are abstractions of audit collection. Comparison to production audit activity
+requires separate validation. The benchmark evaluates detection and triage
+coverage without estimating the effects of downstream response.
+
+\begin{thebibliography}{00}
+\bibitem{orgforge} J. Flynt, OrgForge-IT: A Verifiable Synthetic Benchmark for LLM-Based Insider Threat Detection, arXiv:2603.22499, 2026.
+\bibitem{chimera} J. Yu et al., Chimera: Harnessing Multi-Agent LLMs for Automatic Insider Threat Simulation, NDSS, 2026.
+\bibitem{mole} A. Muhamed and V. Smith, MOLE: Detecting Insider Threats in AI Agents, arXiv:2609.06966, 2026.
+\bibitem{crmbench} M. Banerjee, Z. Lan, and D. Cao, CRM-Agent-Bench: Benchmarking Tool-Using Agents in Stateful Enterprise Environments, arXiv:2610.32004, 2026.
+\end{thebibliography}
+\end{document}

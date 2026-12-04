@@ -1,0 +1,5 @@
+{
+  "events_per_active_account_day": 5.5,
+  "action_distribution": {"login": 0.2, "record_view": 0.5, "record_edit": 0.3},
+  "hour_distribution_utc": {"9": 0.22, "10": 0.23, "11": 0.15, "14": 0.22, "16": 0.18}
+}
